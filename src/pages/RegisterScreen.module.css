@@ -1,0 +1,99 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+}
+
+.glassPanel {
+  background: rgba(26, 26, 26, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  color: #00ffff;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #a0a0a0;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0 1rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.inputGroup:focus-within {
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.8rem 0;
+  background: transparent;
+  border: none;
+  color: #e0e0e0;
+  font-size: 1rem;
+  outline: none;
+}
+
+.loginButton {
+  width: 100%;
+  padding: 0.9rem;
+  background: #00ffff;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.loginButton:hover {
+  background: #00dddd;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.error {
+  color: #ff4444;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.registerLink {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #a0a0a0;
+}
+
+.registerLink a {
+  color: #00ffff;
+  text-decoration: none;
+}

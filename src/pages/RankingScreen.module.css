@@ -1,0 +1,54 @@
+.container {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+  padding: 2rem;
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  color: #00ffff;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.table {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(26, 26, 26, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  transition: background 0.2s;
+}
+
+.row:hover {
+  background: rgba(168, 85, 247, 0.1);
+}
+
+.posicao {
+  font-family: 'Orbitron', sans-serif;
+  color: #a855f7;
+  font-weight: 700;
+}
+
+.username {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+}
+
+.pontuacao {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff;
+  font-weight: 700;
+}
