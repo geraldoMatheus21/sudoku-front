@@ -16,11 +16,11 @@ api.interceptors.request.use((config) => {
 
 // Guardião de Volta: escuta as maldições 401 (token inválido/expirado)
 api.interceptors.response.use(
-  (response) => response, // Se a resposta for boa, só devolve
+  (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      localStorage.removeItem('token'); // Remove a chave falsa
-      window.location.href = '/login';  // Redireciona para o portão de entrada
+      localStorage.removeItem('token');
+      window.location.href = '/login';
     }
     return Promise.reject(error);
   }

@@ -4,6 +4,7 @@ import api from '../services/api';
 interface User {
   id: number;
   username: string;
+  pontuacao: number;
 }
 
 interface AuthContextType {
@@ -22,7 +23,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
   const isAuthenticated = !!token;
 
-  // Sempre que o token mudar, configura o header Authorization
   useEffect(() => {
     if (token) {
       api.defaults.headers.common.Authorization = `Bearer ${token}`;
@@ -31,25 +31,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [token]);
 
-  // Se houver token, busca os dados do usuário
   useEffect(() => {
     if (token) {
-      api.get('/auth/me') // endpoint que retorna o usuário autenticado
+      api.get('/auth/me')
         .then(response => setUser(response.data))
         .catch(() => {
-          // Se falhar (token inválido/expirado), limpa tudo
           setToken(null);
+          setUser(null);
           localStorage.removeItem('token');
         });
+    } else {
+      setUser(null);
     }
   }, [token]);
 
   const login = async (username: string, password: string) => {
     const response = await api.post('/auth/login', { username, password });
-    const { token: newToken } = response.data; // extrai apenas o token
+    const { token: newToken } = response.data;
     setToken(newToken);
     localStorage.setItem('token', newToken);
-    // O useEffect acima buscará o usuário automaticamente
   };
 
   const register = async (username: string, password: string) => {

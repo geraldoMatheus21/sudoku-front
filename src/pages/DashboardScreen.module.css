@@ -145,3 +145,36 @@
 .rankingButton:hover {
   background: rgba(0, 255, 255, 0.2);
 }
+
+.deleteButton {
+  margin-top: 0.5rem;
+  padding: 0.4rem 1rem;
+  background-color: transparent;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.deleteButton:hover {
+  background-color: #cc0000;
+  color: white;
+}
+.deleteButton {
+  margin-top: 0.5rem;
+  padding: 0.4rem 1rem;
+  background-color: transparent;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.deleteButton:hover {
+  background-color: #cc0000;
+  color: white;
+}

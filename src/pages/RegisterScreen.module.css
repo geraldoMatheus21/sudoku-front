@@ -4,17 +4,21 @@
   align-items: center;
   min-height: 100vh;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  padding: 1rem;
 }
 
 .glassPanel {
-  background: rgba(26, 26, 26, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 3rem 2rem;
-  width: 400px;
-  max-width: 90%;
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 255, 0.15);
   box-shadow: 0 8px 32px rgba(0, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
 .title {
@@ -22,78 +26,95 @@
   font-size: 2rem;
   color: #00ffff;
   text-align: center;
-  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+  margin-bottom: 0.25rem;
 }
 
 .subtitle {
   color: #a0a0a0;
   text-align: center;
-  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
 }
 
 .inputGroup {
+  position: relative;
   display: flex;
   align-items: center;
-  background: #0a0a0a;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 0 1rem;
-  margin-bottom: 1rem;
-  transition: border-color 0.2s;
-}
-
-.inputGroup:focus-within {
-  border-color: #00ffff;
-  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
 }
 
 .icon {
-  margin-right: 0.5rem;
-  font-size: 1.2rem;
+  position: absolute;
+  left: 12px;
+  font-size: 1.1rem;
+  opacity: 0.8;
 }
 
 .input {
-  flex: 1;
-  padding: 0.8rem 0;
-  background: transparent;
-  border: none;
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
   color: #e0e0e0;
   font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
 }
 
-.loginButton {
-  width: 100%;
-  padding: 0.9rem;
-  background: #00ffff;
-  color: #0a0a0a;
-  border: none;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  margin-top: 1rem;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-
-.loginButton:hover {
-  background: #00dddd;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+.input:focus {
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
 }
 
 .error {
   color: #ff4444;
+  font-size: 0.85rem;
   text-align: center;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.4);
+}
+
+.loginButton {
+  background: #00ffff;
+  color: #0a0a0a;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(0, 255, 255, 0.3);
   margin-top: 0.5rem;
 }
 
+.loginButton:hover:not(:disabled) {
+  background-color: #00e0e0;
+  box-shadow: 0 6px 20px rgba(0, 255, 255, 0.5);
+}
+
+.loginButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .registerLink {
-  text-align: center;
-  margin-top: 1.5rem;
   color: #a0a0a0;
+  text-align: center;
+  font-size: 0.85rem;
 }
 
 .registerLink a {
   color: #00ffff;
   text-decoration: none;
+  font-weight: 600;
+}
+
+.registerLink a:hover {
+  text-decoration: underline;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
 }

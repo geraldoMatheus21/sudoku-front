@@ -14,17 +14,20 @@ export const RegisterScreen = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+
+    // Valida se as senhas coincidem
     if (password !== confirmPassword) {
-      setError('As senhas não coincidem.');
+      setError('As senhas não são iguais.');
       return;
     }
-    setError('');
+
     setLoading(true);
     try {
       await register(username, password);
-      navigate('/login');
+      navigate('/login'); // Redireciona para o login após o registro
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erro ao registrar');
+      setError(err.response?.data?.message || 'Erro ao registrar. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -33,7 +36,9 @@ export const RegisterScreen = () => {
   return (
     <div className={styles.container}>
       <form onSubmit={handleSubmit} className={styles.glassPanel}>
-        <h1 className={styles.title}>Ritual de Inscrição</h1>
+        <h1 className={styles.title}>Registrar-se</h1>
+        <p className={styles.subtitle}>Crie sua conta de Feiticeiro</p>
+
         <div className={styles.inputGroup}>
           <span className={styles.icon}>👤</span>
           <input
@@ -45,6 +50,7 @@ export const RegisterScreen = () => {
             required
           />
         </div>
+
         <div className={styles.inputGroup}>
           <span className={styles.icon}>🔒</span>
           <input
@@ -56,6 +62,7 @@ export const RegisterScreen = () => {
             required
           />
         </div>
+
         <div className={styles.inputGroup}>
           <span className={styles.icon}>🔒</span>
           <input
@@ -67,12 +74,15 @@ export const RegisterScreen = () => {
             required
           />
         </div>
+
         {error && <p className={styles.error}>{error}</p>}
-        <button type="submit" disabled={loading} className={styles.registerButton}>
-          {loading ? 'Registrando...' : 'Registrar-se'}
+
+        <button type="submit" disabled={loading} className={styles.loginButton}>
+          {loading ? 'Criando conta...' : 'Registrar-se'}
         </button>
-        <p className={styles.loginLink}>
-          <Link to="/login">← Voltar ao Login</Link>
+
+        <p className={styles.registerLink}>
+          Já tem uma conta? <Link to="/login">Entrar no Sistema</Link>
         </p>
       </form>
     </div>

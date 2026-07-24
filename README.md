@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# Sudoku Rankeado — API REST e Frontend Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema web fullstack de Sudoku multijogador com ranking de pontuação. Os jogadores podem se registrar, iniciar partidas com diferentes níveis de dificuldade, jogar em um tabuleiro interativo, verificar erros e competir em um ranking global. O sistema é composto por uma API REST em Spring Boot e um frontend em React com TypeScript.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Autenticação JWT:** Registro e login de jogadores com senha hasheada.
+- **Criação de partidas:** Salas individuais com nível de dificuldade selecionável.
+- **Tabuleiro interativo:** Jogabilidade livre com inserção e limpeza de números.
+- **Verificação de erros:** Validação de linhas, colunas e quadrantes ao final da partida.
+- **Sistema de pontuação:** Pontos baseados na dificuldade e conclusão.
+- **Ranking global:** Classificação dos jogadores por pontuação acumulada.
+- **Histórico de partidas:** Consulta e exclusão de partidas ativas.
+- **Interface responsiva:** Tema escuro com efeitos de glassmorphism e detalhes neon.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Backend (API REST)
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | Java 17 |
+| Framework | Spring Boot 3.2.5 |
+| Persistência | Spring Data JPA / Hibernate |
+| Banco de dados | SQL Server (Docker) |
+| Autenticação | Spring Security + JWT |
+| Documentação | SpringDoc OpenAPI (Swagger) |
+| Build | Maven Wrapper |
 
-## Expanding the ESLint configuration
+### Frontend (Interface Web)
+| Camada | Tecnologia |
+|---|---|
+| Linguagem | TypeScript |
+| Framework | React 18+ |
+| Roteamento | React Router DOM v6 |
+| Requisições HTTP | Axios (com interceptors) |
+| Estilização | CSS Modules (tema escuro neon) |
+| Build | Vite |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Arquitetura
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+O projeto segue os princípios da Clean Architecture, com separação clara de responsabilidades:

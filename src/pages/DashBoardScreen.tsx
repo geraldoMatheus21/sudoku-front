@@ -20,7 +20,9 @@ export const DashboardScreen = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    api.get('/sudoku/partidas').then(res => setPartidas(res.data)).catch(console.error);
+    api.get('/sudoku/partidas')
+      .then(res => setPartidas(res.data))
+      .catch(console.error);
   }, []);
 
   const iniciarNovaPartida = async () => {
@@ -32,6 +34,18 @@ export const DashboardScreen = () => {
       console.error('Erro ao criar partida:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDeletar = async (partidaId: number, event: React.MouseEvent) => {
+    event.stopPropagation();
+    if (window.confirm('Tem certeza que deseja deletar esta missão?')) {
+      try {
+        await api.delete(`/sudoku/partidas/${partidaId}`);
+        setPartidas(prev => prev.filter(p => p.id !== partidaId));
+      } catch (err) {
+        console.error('Erro ao deletar partida:', err);
+      }
     }
   };
 
@@ -61,8 +75,13 @@ export const DashboardScreen = () => {
             <div key={partida.id} className={styles.card} onClick={() => navigate(`/game/${partida.id}`)}>
               <span className={`${styles.badge} ${styles[partida.status]}`}>{partida.status}</span>
               <h3>Missão #{partida.id}</h3>
-              <p>Dificuldade: {partida.dificuldade}</p>
               <p>Pontuação: {partida.pontuacao}</p>
+              <button 
+                onClick={(e) => handleDeletar(partida.id, e)} 
+                className={styles.deleteButton}
+              >
+                🗑️ Deletar
+              </button>
             </div>
           ))}
         </div>
