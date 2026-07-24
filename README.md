@@ -39,3 +39,8 @@ Sistema web fullstack de Sudoku multijogador com ranking de pontuação. Os joga
 ## Arquitetura
 
 O projeto segue os princípios da Clean Architecture, com separação clara de responsabilidades:
+
+sudoku-api/
+├── domain/ # Entidades, regras de negócio e interfaces de repositório
+├── application/ # DTOs e serviços de aplicação (casos de uso)
+└── infrastructure/ # Controllers, repositórios JPA e configurações de segurança
